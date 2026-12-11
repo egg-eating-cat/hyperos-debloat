@@ -105,7 +105,7 @@ You should see one line ending in `device`. If it says `unauthorized`, unlock th
 
 Download the ZIP from GitHub ("Code" > "Download ZIP") and unzip it, or with git:
 ```bash
-git clone https://github.com/OWNER/hyperos-debloat.git
+git clone https://github.com/egg-eating-cat/hyperos-debloat.git
 cd hyperos-debloat
 ```
 Then:
