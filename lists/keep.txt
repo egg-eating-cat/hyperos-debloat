@@ -1,0 +1,20 @@
+# keep.txt — store apps YOU installed on purpose. Edit this file.
+#
+# At the end of each run the script lists every app that came from a store
+# (Play Store or Xiaomi) and is not in any list. For each one it asks
+# "Delete it? [y/N]". Apps listed here are skipped, so you are not asked again.
+# One package per line. To find an app's package name: open it in the Play
+# Store in a web browser; the name is after "id=" in the address.
+#
+# Examples (delete the "#" at the start of a line to use it):
+# com.whatsapp                       # WhatsApp
+# com.microsoft.office.outlook       # Outlook
+# com.microsoft.teams                # Teams
+# com.microsoft.windowsintune.companyportal # Intune Company Portal (work phones)
+
+com.google.android.apps.nbu.files    # Files by Google (replacement file manager)
+com.google.android.calculator        # Google Calculator (replacement calculator)
+com.google.android.contactkeys       # Android System Key Verifier (Google security component)
+com.google.android.verifier          # Google security component
+com.google.android.devicelockcontroller # Google Device Lock controller (financed-phone lock; system component)
+com.android.virtualization.terminal  # Android's Linux terminal (system component)

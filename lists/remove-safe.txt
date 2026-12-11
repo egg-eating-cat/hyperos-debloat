@@ -1,0 +1,102 @@
+# remove-safe.txt — the DEFAULT tier. Removed every time the script runs.
+#
+# Format: one package per line, then "#" and a short reason.
+# [UAD: X] is the Universal Android Debloater Next Generation (UAD-ng) rating.
+# Every package here is "Recommended" in UAD-ng, or is a normal Play Store app
+# that Xiaomi pushed onto the phone (marked [not in UAD: store app]).
+# None of these removes a feature most people use. If one does for you, move
+# that line to keep.txt, or delete the line.
+#
+# Note: the auto-install list (android.autoinstalls.config.*) is not listed here;
+# the script finds it by name prefix, because its name changes from model to model.
+
+# --- Ads, telemetry and tracking ---
+com.miui.msa.global                  # [UAD: Recommended] "MIUI System Ads": the system-wide ad engine
+com.miui.analytics                   # [UAD: Recommended] Xiaomi analytics (usage data sent to Xiaomi)
+com.miui.daemon                      # [UAD: Recommended] Xiaomi data collector
+com.miui.misightservice              # [UAD: Recommended] telemetry and diagnostics sent to Xiaomi
+com.xiaomi.touchservice              # [UAD: Recommended] no screens of its own; feeds touch data to analytics
+com.xiaomi.xmsfkeeper                # [UAD: Recommended] logger for the Xiaomi service framework
+com.miui.bugreport                   # [UAD: Recommended] Mi Feedback (sends bug reports and data to Xiaomi)
+com.miui.miservice                   # [UAD: Recommended] "Services & feedback" (sends feedback and data to Xiaomi)
+com.miui.thirdappassistant           # [UAD: Recommended] "third-party app problems" reporter
+com.google.android.adservices.api    # [UAD: Recommended] Google "Privacy Sandbox" ad measurement
+com.google.android.ondevicepersonalization.services # [UAD: Recommended] Privacy Sandbox ad personalization
+com.google.android.federatedcompute  # [UAD: Recommended] Privacy Sandbox on-device learning
+com.google.android.feedback          # [UAD: Recommended] sends crash reports to Google
+com.google.android.gms.location.history # [UAD: Recommended] empty shell (icon and name only)
+
+# --- Xiaomi app stores, ad surfaces and "suggested apps" ---
+com.xiaomi.mipicks                   # [UAD: Recommended] GetApps, Xiaomi's app store (pushes app suggestions)
+com.mi.global.shop                   # [UAD: Recommended] Mi Store (shopping)
+com.mi.globalminusscreen             # [UAD: Recommended] App Vault (the swipe-left "-1 screen" with ads)
+com.miui.android.fashiongallery      # [UAD: Recommended] Wallpaper Carousel (lock-screen ads)
+com.xiaomi.glgm                      # [UAD: Recommended] Xiaomi Games
+com.xiaomi.barrage                   # [UAD: Recommended] game "bullet" pop-up notifications
+com.mi.globalbrowser                 # [UAD: Recommended] Mi Browser (ads; use Chrome or another browser)
+com.miui.cleaner                     # [UAD: Recommended] Cleaner (ads; made by Cheetah Mobile)
+com.miui.yellowpage                  # [UAD: Recommended] Yellow Pages (business caller ID)
+
+# --- Duplicate Xiaomi apps (Google or Android has one already) ---
+com.miui.player                      # [UAD: Recommended] Mi Music
+com.miui.videoplayer                 # [UAD: Recommended] Mi Video
+com.mi.healthglobal                  # [UAD: Recommended] Mi Health
+com.miui.huanji                      # [UAD: Recommended] Mi Mover (copy data from an old phone; setup only)
+cn.wps.xiaomi.abroad.lite            # [UAD: Recommended] Mi Doc Viewer (WPS)
+com.duokan.phone.remotecontroller    # [UAD: Recommended] Mi Remote (infrared TV remote)
+com.xiaomi.smarthome                 # [UAD: Recommended] Mi Home (smart-home devices)
+com.xiaomi.mi_connect_service        # [UAD: Recommended] connection service for Mi Home devices
+com.miui.virtualsim                  # [UAD: Recommended] Mi Roaming (virtual SIM)
+com.miui.vsimcore                    # [UAD: Recommended] virtual SIM core service
+com.xiaomi.aiasst.vision             # [UAD: Recommended] AI call assistant helper
+
+# --- Factory, test and debug tools (hidden; used at the factory) ---
+com.huaqin.diaglogger                # [UAD: Recommended] secret logging menu
+com.huaqin.factory                   # [UAD: Recommended] factory hardware test
+com.mi.AutoTest                      # [UAD: Recommended] factory test
+com.xiaomi.mtb                       # [UAD: Recommended] hidden baseband debug tool
+com.xiaomi.cameratools               # [UAD: Recommended] camera calibration (camera still works)
+com.debug.loggerui                   # [UAD: Recommended] debug logger
+com.android.traceur                  # [UAD: Recommended] system tracing (developer tool)
+com.android.egg                      # [UAD: Recommended] Android version "easter egg"
+com.mediatek.atmwifimeta             # [UAD: Recommended] MediaTek Wi-Fi data logger
+com.mediatek.engineermode            # [UAD: Recommended] MediaTek engineer mode (secret code menu)
+com.mediatek.lbs.em2.ui              # [UAD: Recommended] MediaTek GPS test app (GPS keeps working)
+com.mediatek.location.mtkgeofence    # [UAD: Recommended] MediaTek geofence (logging only)
+com.mediatek.mdmconfig               # [UAD: Recommended] MediaTek modem config/debug
+com.mediatek.mdmlsample              # [UAD: Recommended] MediaTek modem debug sample
+com.mediatek.voicecommand            # [UAD: Recommended] MediaTek voice commands
+com.mediatek.voiceunlock             # [UAD: Recommended] MediaTek voice unlock
+com.mediatek.ygps                    # [UAD: Recommended] MediaTek GPS test (GPS keeps working)
+
+# --- China-only payment and identity services (useless on a global phone) ---
+com.tencent.soter.soterserver        # [UAD: Recommended] Tencent biometric payments (WeChat Pay)
+org.ifaa.aidl.manager                # [UAD: Recommended] IFAA, Chinese finance fingerprint auth
+com.xiaomi.trustservice              # [UAD: Recommended] IFAA security helper
+com.xiaomi.simactivate.service       # [UAD: Recommended] Xiaomi SIM activation (for Xiaomi's own services)
+
+# --- Google leftovers that only matter on first setup ---
+com.google.android.onetimeinitializer # [UAD: Recommended] first-time setup helper
+com.google.android.apps.restore      # [UAD: Recommended] restore-from-backup wizard (setup only)
+com.android.providers.partnerbookmarks # [UAD: Recommended] partner bookmarks for Chrome
+com.android.hotwordenrollment.okgoogle # [UAD: Recommended] "OK Google" voice training
+com.android.hotwordenrollment.xgoogle  # [UAD: Recommended] "OK Google" voice training
+com.google.android.apps.healthdata   # [UAD: Recommended] not needed for Health Connect
+com.google.ambient.streaming         # [UAD: Recommended] stream phone apps to a Chromebook
+
+# --- Third-party apps Xiaomi preinstalled or pushed (reinstall from Play if you want one) ---
+com.facebook.appmanager              # [UAD: Recommended] Facebook updater
+com.facebook.services                # [UAD: Recommended] Facebook background services
+com.facebook.system                  # [UAD: Recommended] Facebook installer stub
+com.amazon.appmanager                # [UAD: Recommended] Amazon device info provider
+com.amazon.mShop.android.shopping    # [UAD: Recommended] Amazon Shopping
+com.amazon.mp3                       # [UAD: Recommended] Amazon Music
+com.alibaba.aliexpresshd             # [UAD: Recommended] AliExpress
+com.booking                          # [UAD: Recommended] Booking.com
+com.linkedin.android                 # [UAD: Recommended] LinkedIn
+com.spotify.music                    # [UAD: Recommended] Spotify
+com.king.candycrushsaga              # [UAD: Recommended] Candy Crush (Play Auto Install)
+com.einnovation.temu                 # [not in UAD: store app] Temu (Play Auto Install)
+com.lemon.lvoverseas                 # [not in UAD: store app] CapCut (Play Auto Install)
+com.nebula.mahjongtile               # [not in UAD: store app] Mahjong game (Play Auto Install)
+com.vitastudio.mahjong               # [not in UAD: store app] Mahjong game (Play Auto Install)

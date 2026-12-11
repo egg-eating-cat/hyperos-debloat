@@ -1,0 +1,49 @@
+# remove-features.txt — OPT-IN tier: run the script with --features
+#
+# Each of these removes a feature. Many are rated "Advanced" in UAD-ng, which
+# means: removing it can break something you notice. Read every line, delete
+# the ones you want to keep, then run with --features.
+
+# --- Auto-install helper ---
+com.google.android.partnersetup      # [UAD: Advanced] Google Partner Setup; helps the maker's auto-installs. Xiaomi restored it once after we removed it. Safe to remove in our test.
+
+# --- Home screen ---
+com.mi.appfinder                     # [UAD: Recommended] powers the home-screen PULL-DOWN SEARCH. It also asks for the advertising ID. Remove it and the pull-down search is gone.
+
+# --- Xiaomi account and cloud (only useful if you sign in to a Mi account) ---
+com.xiaomi.account                   # [UAD: Advanced] Mi account. Without it you can never sign in to a Mi account (needed for Find Device by Xiaomi, Xiaomi Cloud, bootloader unlock).
+com.miui.cloudservice                # [UAD: Recommended] Xiaomi Cloud sync
+com.miui.cloudbackup                 # [UAD: Recommended] Xiaomi Cloud backup
+com.miui.micloudsync                 # [UAD: Recommended] Xiaomi Cloud sync
+com.miui.backup                      # [UAD: Recommended] local backup (Settings > Additional settings > Backup)
+
+# --- Apps and tools ---
+com.miui.gallery                     # [UAD: Advanced] Xiaomi Gallery. Breaks the screenshot "share/edit" preview. Install Google Photos or another gallery first.
+com.miui.mediaeditor                 # [UAD: Advanced] the Gallery's photo/video editor
+com.mi.android.globalFileexplorer    # [UAD: Advanced] Xiaomi File Manager. Install "Files by Google" first.
+com.xiaomi.calendar                  # [UAD: Recommended] Xiaomi Calendar. Install Google Calendar or another first.
+com.android.mms                      # [UAD: Advanced] Xiaomi SMS app. Make sure Google Messages is your SMS app first.
+com.miui.fm                          # [UAD: Recommended] FM radio app
+com.miui.fmservice                   # [UAD: Recommended] FM radio service
+com.miui.qr                          # [UAD: Recommended] Xiaomi QR scanner (the camera and Google Lens still read QR codes)
+com.miui.extraphoto                  # [UAD: Recommended] camera "document" mode
+com.miui.phrase                      # [UAD: Recommended] "Frequent phrases" button next to Paste
+com.miuix.editor                     # [UAD: Recommended] text actions used by Frequent phrases
+com.miui.touchassistant              # [UAD: Recommended] Quick Ball (floating shortcut button)
+com.android.thememanager             # [UAD: Advanced] Themes app. Themes, icon packs and some wallpaper pickers stop working.
+com.android.thememanager.customizethemeconfig.config.overlay # [UAD: Advanced] settings overlay for the Themes app
+com.android.dreams.phototable        # [UAD: Advanced] photo screensaver
+
+# --- Sharing, casting, connecting ---
+com.milink.service                   # [UAD: Advanced] Xiaomi screen casting (Android's own Cast still works)
+com.miui.mishare.connectivity        # [UAD: Advanced] Xiaomi Share (send files to Xiaomi/Oppo/Vivo phones). Google Quick Share still works.
+com.microsoftsdk.crossdeviceservicebroker # [UAD: Recommended] needed for Microsoft "Link to Windows"
+
+# --- Security and accessibility (only if you do not need them) ---
+com.miui.guardprovider               # [UAD: Advanced] scans installed apps with built-in antivirus engines (Google Play Protect still runs)
+com.miui.accessibility               # [UAD: Recommended] Mi Ditto (speech accessibility)
+com.android.systemui.accessibility.accessibilitymenu # [UAD: Recommended] Accessibility Menu (large on-screen buttons)
+com.google.android.accessibility.switchaccess # [UAD: Recommended] Switch Access (control the phone with switches)
+com.miui.audiomonitor                # [UAD: Advanced] recording assistant for calls
+com.google.android.printservice.recommendation # [UAD: Advanced] suggests printer apps
+com.google.android.safetycore        # [not in UAD] Google SafetyCore: on-device check for sensitive images in Google Messages. Google may reinstall it.

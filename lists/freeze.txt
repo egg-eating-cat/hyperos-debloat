@@ -1,0 +1,20 @@
+# freeze.txt — OPT-IN tier: run the script with --freeze
+#
+# On HyperOS, some Xiaomi apps live in /data/app as "preloads". Removing them
+# from a computer fails with "Failure [-1000]". The only option left is to
+# FREEZE them ("pm disable-user"): the app stays on the phone but cannot run
+# and disappears from the app drawer. Xiaomi sometimes unfreezes them after an
+# update, so run the script again after updates.
+#
+# The script also freezes, automatically, any package from the remove lists
+# that answers "Failure [-1000]".
+# Delete the lines for apps you use.
+
+com.miui.notes                       # [UAD: Recommended] Xiaomi Notes
+com.miui.compass                     # [UAD: Recommended] Compass
+com.miui.weather2                    # [UAD: Recommended] Weather (also feeds the weather widget)
+com.miui.calculator                  # [UAD: Recommended] Calculator (install Google Calculator first)
+com.miui.screenrecorder              # [UAD: Recommended] Screen Recorder
+com.xiaomi.scanner                   # [UAD: Recommended] Scanner (QR and documents)
+com.android.soundrecorder            # [UAD: Advanced] Sound Recorder
+com.xiaomi.midrop                    # [UAD: Recommended] ShareMe (file transfer)

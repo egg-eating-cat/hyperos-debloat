@@ -1,0 +1,20 @@
+# remove-google.txt — OPT-IN tier: run the script with --google
+#
+# Google apps that many people simply do not use. Removing them is safe for
+# the phone, but each one is a real app that someone may want. Read the list,
+# delete the lines for apps you use, then run with --google.
+# All can be reinstalled from the Play Store.
+
+com.google.android.apps.bard         # [UAD: Recommended] Gemini (AI assistant)
+com.google.android.youtube           # [UAD: Recommended] YouTube
+com.google.android.apps.youtube.music # [UAD: Recommended] YouTube Music
+com.google.android.videos            # [UAD: Recommended] Google TV
+com.google.android.apps.docs         # [UAD: Recommended] Google Drive
+com.google.android.apps.subscriptions.red # [UAD: Recommended] Google One
+com.google.android.apps.tachyon      # [UAD: Recommended] Google Meet (was Duo)
+com.google.android.apps.chromecast.app # [UAD: Recommended] Google Home (Chromecast, smart speakers)
+com.google.android.apps.walletnfcrel # [UAD: Recommended] Google Wallet (tap-to-pay stops working)
+com.google.android.apps.adm          # [UAD: Recommended] Find My Device app (finding the phone from the web still works)
+com.google.android.gms.supervision   # [UAD: Recommended] Family Link parental controls
+com.google.android.apps.safetyhub    # [UAD: Advanced] Personal Safety (car-crash detection, emergency sharing)
+com.google.android.googlequicksearchbox # [UAD: Advanced] the Google app: removes the home-screen search bar, the Discover feed and "Hey Google"

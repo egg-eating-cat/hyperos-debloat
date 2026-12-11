@@ -1,0 +1,46 @@
+# never-touch.txt — the script REFUSES to remove or freeze anything listed here,
+# even if you add it to another list or answer "y" at the prompt.
+#
+# These are rated "Expert" or "Unsafe" by UAD-ng, or we learned the hard way
+# that removing them breaks something. Removing an "Unsafe" package can leave
+# the phone stuck on the boot logo (a "bootloop"), and on a locked Xiaomi
+# phone the only fix is a factory reset.
+
+# --- Core Android: bootloop risk ---
+android                              # the Android system itself
+com.android.systemui                 # [UAD: Unsafe] status bar, notifications, navigation
+com.android.settings                 # [UAD: Unsafe] Settings
+com.android.phone                    # [UAD: Expert] calls and mobile data
+com.android.providers.telephony      # [UAD: Unsafe] SMS and mobile network database
+com.android.providers.contacts       # [UAD: Expert] contacts database
+com.android.permissioncontroller     # [UAD: Unsafe] app permissions
+com.google.android.permissioncontroller # [UAD: Unsafe] app permissions
+com.google.android.packageinstaller  # [UAD: Unsafe] installs apps
+com.google.android.modulemetadata    # [UAD: Unsafe] system update modules
+com.android.bips                     # [UAD: Expert] built-in printing
+
+# --- Xiaomi core: bootloop or broken phone ---
+com.miui.home                        # [UAD: Expert] Xiaomi launcher. Also the ONLY launcher that allows gesture navigation on HyperOS.
+com.miui.securitycenter              # [UAD: Expert] Security app; permissions and app management depend on it
+com.miui.securitycore                # [UAD: Expert] security core (second space, app lock)
+com.miui.securityadd                 # [UAD: Expert] security add-on
+com.lbe.security.miui                # [UAD: Unsafe] Xiaomi permission manager
+com.miui.system                      # [UAD: Unsafe] Xiaomi system resources
+com.miui.rom                         # [UAD: Unsafe] Xiaomi system resources
+com.xiaomi.misettings                # [UAD: Unsafe] parts of Settings
+com.miui.powerkeeper                 # [UAD: Expert] battery and performance management
+com.xiaomi.xmsf                      # [UAD: Expert] Xiaomi service framework (push messages, many system parts)
+com.xiaomi.finddevice                # [UAD: Expert] Find Device by Xiaomi; removing can cause a bootloop on some models
+com.miui.notification                # [UAD: Expert] notification handling
+com.xiaomi.joyose                    # [UAD: Expert] thermal and performance profiles
+com.miui.miwallpaper                 # [UAD: Expert] wallpaper engine
+com.miui.screenshot                  # [UAD: Expert] screenshots
+com.xiaomi.discover                  # [UAD: Expert] Xiaomi system-app updater. We removed it on our own phone with no visible harm, but UAD-ng rates it Expert, so this repo will not.
+com.miui.packageinstaller            # [UAD: Advanced] Xiaomi's app installer screen; installing APK files may break
+
+# --- Google core: Play Store, sign-in, work apps (Intune/Outlook need these) ---
+com.google.android.gms               # [UAD: Expert] Google Play services
+com.google.android.gsf               # [UAD: Expert] Google Services Framework
+com.android.vending                  # [UAD: Expert] Play Store
+com.google.android.webview           # [UAD: Expert] shows web pages inside apps
+com.google.android.apps.turbo        # [UAD: Expert] Device Health Services (battery estimates)
