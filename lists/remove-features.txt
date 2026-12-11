@@ -7,6 +7,9 @@
 # --- Auto-install helper ---
 com.google.android.partnersetup      # [UAD: Advanced] Google Partner Setup; helps the maker's auto-installs. Xiaomi restored it once after we removed it. Safe to remove in our test.
 
+# --- Setup ---
+com.google.android.apps.restore      # [UAD: Recommended] Google's "restore from an old phone / cloud backup" wizard. Remove only after setup, or if you will never restore a backup.
+
 # --- Home screen ---
 com.mi.appfinder                     # [UAD: Recommended] powers the home-screen PULL-DOWN SEARCH. It also asks for the advertising ID. Remove it and the pull-down search is gone.
 

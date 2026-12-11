@@ -3,6 +3,7 @@
 Remove the junk that comes preinstalled on a Xiaomi, Redmi or POCO phone running **HyperOS**: ads, trackers, games the phone installs by itself, and duplicate apps. Everything is done from a computer over a USB cable. You do **not** need root, a Mi account, or an unlocked bootloader (all explained below).
 
 **Tested on:** Redmi Note 13 Pro 4G (model `23117RA68G`, codename `emerald`), HyperOS 3, Android 16, global version, December 2026.
+What "tested" means, honestly: these packages were removed from that phone by hand (the same adb commands), and the phone kept working. The script in this repository was then run in `--dry-run` on that phone, and its removing path was tested against a *simulated* phone (a fake adb that replays that phone's app list). It has not yet cleaned a real phone from scratch.
 **Other models:** most of these packages are shared by every HyperOS phone, so the lists are a good start, but run the script in `--dry-run` mode first and read what it plans to do. See [Other models](#other-models).
 
 > **Use at your own risk.** Everything the default list removes can be brought back (see [Undo](#undo)), but you are changing your own phone. Back up your photos and chats first.
@@ -52,6 +53,7 @@ Some Xiaomi apps (Notes, Compass, Weather, Calculator, Screen Recorder, Scanner,
 The order matters. We learned this the hard way: right after we signed in to Google, the Play Store re-installed Temu, Candy Crush, two Mahjong games, CapCut and Mi Store, which we had already removed. The reason is the "auto-install list" ([explained below](#how-the-auto-install-works-and-how-to-kill-it)).
 
 1. **Set up the phone without a Google account.** During first setup, skip "Sign in with Google" and skip the Mi account. Connect to Wi-Fi.
+   *Trade-off:* skipping Google here also skips "copy apps and data from your old phone". If you need that restore, sign in at setup, accept that some games may arrive, and let the script remove them afterwards.
 2. **Turn on USB debugging** ([how](#turn-on-usb-debugging)).
 3. **Install adb on your computer** ([how](#install-adb)).
 4. **Dry run:** `sh hyperos-debloat.sh --dry-run`. Read the output.
@@ -159,7 +161,7 @@ What surprised us: the Play Store had **updated** the auto-install package itsel
 The fix, which the script does first:
 1. `pm uninstall android.autoinstalls.config...` (no `--user`): this deletes the **update**, leaving the old factory copy.
 2. `pm uninstall --user 0 android.autoinstalls.config...`: this removes the factory copy for you.
-3. Remove `com.google.android.partnersetup` (Google Partner Setup), which helps the maker's setup. Xiaomi restored it once after we removed it. It is UAD-ng *Advanced*, so it is in `remove-features.txt`, not in the default list.
+3. Remove `com.google.android.partnersetup` (Google Partner Setup), which helps the maker's setup. Xiaomi restored it once after we removed it. It is UAD-ng *Advanced*, so it is in `remove-features.txt`, not in the default list. On our phone both were removed; we have **not** tested whether removing only the auto-install list (the default tier) is enough. If games come back, run with `--features`.
 
 And do it **before** signing in to Google (see the [clean-slate order](#the-clean-slate-order-what-we-would-do-on-a-new-phone)).
 
@@ -179,7 +181,7 @@ Things we learned on this phone:
 - **The Google app** (`com.google.android.googlequicksearchbox`) is the home-screen search bar, the Discover feed (swipe right) and "Hey Google". After removing it, a "Widget loading" box stays on the home screen until the launcher restarts: `adb shell am force-stop com.miui.home`.
 - **Keep Xiaomi's launcher** (`com.miui.home`). On HyperOS, gesture navigation (swipe up to go home) only works with Xiaomi's own launcher. Third-party launchers (Niagara, Nova...) force the old 3-button bar.
 - **`com.xiaomi.discover`** (Xiaomi's system-app updater): we removed it on our phone with no visible problem, but UAD-ng rates it *Expert*, so this repository does not remove it.
-- **Work phones:** Outlook, Teams and Intune Company Portal need Google Play services, the Play Store and WebView, all in `never-touch.txt`. They kept working after our cleanup.
+- **Work phones:** Outlook, Teams and Intune Company Portal need Google Play services, the Play Store and WebView, all in `never-touch.txt`. They were still installed after our cleanup, but we did not formally re-check that Intune still reports the phone as compliant. Check it in Company Portal after cleaning.
 
 ---
 

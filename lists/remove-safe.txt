@@ -77,7 +77,6 @@ com.xiaomi.simactivate.service       # [UAD: Recommended] Xiaomi SIM activation 
 
 # --- Google leftovers that only matter on first setup ---
 com.google.android.onetimeinitializer # [UAD: Recommended] first-time setup helper
-com.google.android.apps.restore      # [UAD: Recommended] restore-from-backup wizard (setup only)
 com.android.providers.partnerbookmarks # [UAD: Recommended] partner bookmarks for Chrome
 com.android.hotwordenrollment.okgoogle # [UAD: Recommended] "OK Google" voice training
 com.android.hotwordenrollment.xgoogle  # [UAD: Recommended] "OK Google" voice training

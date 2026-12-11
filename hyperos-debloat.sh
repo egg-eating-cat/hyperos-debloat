@@ -13,6 +13,9 @@
 
 # If someone runs this with zsh, behave like sh (zsh does not split words the same way).
 if [ -n "${ZSH_VERSION:-}" ]; then emulate sh; fi
+# Git Bash on Windows rewrites arguments that start with "/" (like /sdcard/...)
+# into Windows paths. This turns that off.
+export MSYS_NO_PATHCONV=1
 set -u
 set -f            # no filename globbing: package names are plain words
 
@@ -95,23 +98,39 @@ log_action() {   # action package result restore-command
   printf '%s | %s | %s | %s | undo: %s\n' "$(date '+%Y-%m-%d %H:%M')" "$1" "$2" "$3" "$4" >>"$LOG"
 }
 
+# Read the phone's app lists. If the list looks wrong (adb dropped, phone
+# locked...), stop at once: later steps decide what to delete from this list.
 refresh() {
   INSTALLED=$(sh_phone pm list packages --user 0 | sed -n 's/^package://p')
   DISABLED=$(sh_phone pm list packages -d --user 0 | sed -n 's/^package://p')
+  count=$(printf '%s\n' "$INSTALLED" | grep -c .)
+  if ! in_text android "$INSTALLED" || [ "$count" -lt 50 ]; then
+    die "the phone's package list looks wrong ($count packages). Is the cable still connected? Stopping here."
+  fi
 }
 is_installed() { sh_phone pm list packages --user 0 "$1" | grep -qxF "package:$1"; }
 
 # ---------------------------------------------------------------- restore ---
 restore_pkg() {
   p=$1
-  say "restoring $p"
+  if [ "$DRY" = 1 ]; then
+    say "would restore $p"
+    change cmd package install-existing --user 0 "$p"
+    change pm enable --user 0 "$p"
+    return
+  fi
   out=$(change cmd package install-existing --user 0 "$p")
-  say "  $out"
-  out=$(change pm enable --user 0 "$p")
-  say "  $out"
   case $out in
-    *"Unknown package"*|*"not found"*)
-      say "  -> $p is not on the phone at all (it was fully uninstalled). Reinstall it from the Play Store." ;;
+    *"installed for user"*) ;;
+    *"doesn't exist"*|*NameNotFound*)
+      say "cannot restore $p: it is not on the phone at all (it came from a store and was fully deleted). Reinstall it from the Play Store."
+      return ;;
+    *) warn "install-existing $p said: $(printf '%s' "$out" | head -1)" ;;
+  esac
+  out=$(change pm enable --user 0 "$p")
+  case $out in
+    *"new state: enabled"*) say "restored $p" ;;
+    *) warn "pm enable $p said: $(printf '%s' "$out" | head -1)" ;;
   esac
   log_action restore "$p" "done" "n/a"
 }
@@ -123,7 +142,11 @@ freeze_pkg() {
   if in_text "$p" "$DISABLED"; then return; fi
   if [ "$DRY" = 1 ]; then change pm disable-user --user 0 "$p"; FROZEN=$((FROZEN+1)); return; fi
   out=$(change pm disable-user --user 0 "$p")
-  say "froze    $p   ($out)"
+  case $out in
+    *disabled*) ;;
+    *) warn "could not freeze $p: $(printf '%s' "$out" | head -1)"; FAILED=$((FAILED+1)); return ;;
+  esac
+  say "froze    $p"
   log_action freeze "$p" "$out" "adb shell pm enable --user 0 $p"
   FROZEN=$((FROZEN+1))
 }
@@ -142,15 +165,18 @@ remove_pkg() {
   # this deletes them completely. For a built-in app that the Play Store has
   # UPDATED, it deletes the update and leaves the factory copy.
   out=$(change pm uninstall "$p")
-  if is_installed "$p"; then
+  case $out in
+    Success*) is_installed "$p" && out="" ;;   # still there: it was an update of a built-in app
+    *) out="" ;;                               # refused: it is a built-in app
+  esac
+  if [ -z "$out" ]; then
     # Step 2: built-in app. Remove it for user 0 (you). The factory copy
     # stays hidden in the system partition, so it can be restored later.
     out=$(change pm uninstall --user 0 "$p")
-  fi
-  if is_installed "$p"; then
     case $out in
+      Success*) ;;
       *-1000*) say "cannot remove $p ($out); freezing it instead"; freeze_pkg "$p"; return ;;
-      *) warn "could not remove $p: $out"; FAILED=$((FAILED+1)); return ;;
+      *) warn "could not remove $p: $(printf '%s' "$out" | head -1)"; FAILED=$((FAILED+1)); return ;;
     esac
   fi
   say "removed  $p"
@@ -222,12 +248,7 @@ if [ "$device" != "$TESTED_DEVICE" ]; then
   if [ "$DRY" = 0 ] && [ "$YES" = 0 ]; then ask "Continue on $model ($device)?" || die "stopped."; fi
 fi
 
-refresh
-# Safety check: if the package list looks wrong, stop before deleting anything.
-count=$(printf '%s\n' "$INSTALLED" | grep -c .)
-if ! in_text android "$INSTALLED" || [ "$count" -lt 50 ]; then
-  die "the phone's package list looks wrong ($count packages). Stopping without changes."
-fi
+refresh     # also stops here if the package list looks wrong
 say "$count packages installed for the main user."
 
 REMOVED=0; FROZEN=0; FAILED=0
@@ -270,8 +291,12 @@ for d in $DATA; do
   case $d in *[!A-Za-z0-9._]*|.*|"") continue ;; esac     # only plain package names
   in_text "$d" "$LISTED" || continue                     # only packages from our lists
   in_text "$d" "$INSTALLED" && continue                  # still installed: keep its data
-  change rm -rf "/sdcard/Android/data/$d" >/dev/null
-  say "deleted leftover folder Android/data/$d"
+  if [ "$DRY" = 1 ]; then
+    say "would delete leftover folder Android/data/$d"
+  else
+    change rm -rf "/sdcard/Android/data/$d" >/dev/null
+    say "deleted leftover folder Android/data/$d"
+  fi
   left=$((left+1))
 done
 [ "$left" = 0 ] && say "none."
@@ -297,9 +322,10 @@ for p in $THIRD; do
   fi
   if ask "Unknown store app: $p  -- delete it?"; then
     out=$(change pm uninstall "$p")
-    say "  $out"
-    log_action remove "$p" "$out" "reinstall from the Play Store"
-    REMOVED=$((REMOVED+1))
+    case $out in
+      Success*) say "  removed $p"; log_action remove "$p" "$out" "reinstall from the Play Store"; REMOVED=$((REMOVED+1)) ;;
+      *) warn "could not remove $p: $(printf '%s' "$out" | head -1)"; FAILED=$((FAILED+1)) ;;
+    esac
   fi
 done
 [ "$new" = 0 ] && say "none."
